@@ -1,1 +1,1 @@
-![stack](/images/stack.png)
+![stack](https://github.com/sics-iot/lwm2m-contiki/wiki/images/stack.png)
