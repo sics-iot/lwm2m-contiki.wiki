@@ -1,0 +1,11 @@
+# Large Opaque resource
+LWM2M supports resources that are opaque for large binary data such as firmwares and statistics, etc.
+
+The lwm2m engine supports read out (Read) of large opaque data. This is implemented by having an option to
+register an opaque stream callback:
+
+>  void lwm2m_engine_set_opaque_callback(lwm2m_context_t *ctx, lwm2m_write_opaque_callback cb)
+
+The idea with the callback is that the one producing the data will get a callback on each new CoAP
+Block2 request that will indicate requested number of bytes to produce. The callback also needs to indicate
+if there is more to send or not by setting  `WRITER_HAS_MORE in writer_flag` 
