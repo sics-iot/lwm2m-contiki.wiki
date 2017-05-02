@@ -11,3 +11,6 @@ Block2 request that will indicate requested number of bytes to produce. The call
 if there is more to send or not by setting  `WRITER_HAS_MORE in writer_flag`. When this is not signalled
 the callback will be removed and no more callbacks will come.
 
+The offset i context is starting from this specific resource so the first byte will be at offset 0 (and
+that will be the first callback). The second block will be at whatever offset the block size is in combination
+of the last number of produced data. (can be other the BLOCK2 size as something else might have been produces before this resource in the case of the TLV format).
