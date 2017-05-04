@@ -14,3 +14,26 @@ the callback will be removed and no more callbacks will come.
 The offset i context is starting from this specific resource so the first byte will be at offset 0 (and
 that will be the first callback). The second block will be at whatever offset the block size is in combination
 of the last number of produced data. (can be other the BLOCK2 size as something else might have been produces before this resource in the case of the TLV format).
+
+`#define LEN 900
+
+static lwm2m_status_t
+opaque_callback(lwm2m_object_instance_t *object,
+                lwm2m_context_t *ctx, int num_to_write)
+{
+  int i, pos;
+  if(num_to_write > 0) {
+    `for(i = 0; i < num_to_write; i++) {`
+      `ctx->outbuf[i + ctx->outlen] = '0' + (i & 31);`
+      `if(i + ctx->offset == LEN) break;`
+    `}`
+    `ctx->outlen += i;`
+  `}`
+  `if(ctx->offset + i < LEN) {`
+    `ctx->writer_flags |= WRITER_HAS_MORE;`
+  `}`
+  `return LWM2M_STATUS_OK;`
+`}`
+
+
+
