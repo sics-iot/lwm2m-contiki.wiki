@@ -21,17 +21,16 @@ of the last number of produced data. (can be other the BLOCK2 size as something 
                       lwm2m_context_t *ctx, int num_to_write)
       {
         int i, pos;
-        if(num_to_write > 0) {
-          for(i = 0; i < num_to_write; i++) {
-            ctx->outbuf[i + ctx->outlen] = '0' + (i & 31);
-            if(i + ctx->offset == LEN) break;
-          }
-          ctx->outlen += i;
+        for(i = 0; i < num_to_write; i++) {
+          ctx->outbuf[i + ctx->outlen] = '0' + (i & 31);
+          if(i + ctx->offset == LEN) break;
         }
+        ctx->outlen += i;
+        /* indicate that there is more data if all data is not yet output */
         if(ctx->offset + i < LEN) {
           ctx->writer_flags |= WRITER_HAS_MORE;
         }
-        return LWM2M_STATUS_OK;`
+        return LWM2M_STATUS_OK;
       }
 
 
