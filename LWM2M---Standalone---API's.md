@@ -6,4 +6,7 @@
 
 ## Developing new objects
 
-## ...
+## Handling sub-resources / resource instances
+
+## Handling large opaques (streaming interface)
+
